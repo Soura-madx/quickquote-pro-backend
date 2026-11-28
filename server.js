@@ -31,6 +31,10 @@ const Workspace = mongoose.model('Workspace', WorkspaceSchema);
 
 const normalizePhone = (phone) => (phone || '').replace(/\D/g, '').slice(-10);
 
+app.get('/',(req,res)=>{
+    res.send('Hi backend is running')
+})
+
 // 1. CRON JOB PING ROUTE (Render ko jagaye rakhne ke liye)
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok', time: new Date().toISOString() });
